@@ -1,0 +1,46 @@
+//Srijana Karki
+//RestauranatDB
+
+Table employee {
+  employee_id integer [primary key]
+  employee_name varchar
+  employee_number varchar
+  employee_email varchar
+  employee_role text
+  
+}
+
+Table customer {
+  customer_id integer [primary key]
+  customer_name varchar
+  email varchar
+  phone_number varchar
+  
+}
+Table orders{
+  order_id integer [primary key]
+  customer_id  integer [not null, ref: > customer.customer_id]
+  employee_id integer [not null, ref: > employee.employee_id]
+  order_date date [not null]
+}
+Table menuItems{
+  menu_item_id integer [primary key]
+  item_name varchar [not null]
+  category varchar [not null]
+  price integer [not null]
+  }
+Table orderDetails{
+order_detail_id integer [primary key]
+order_id integer  [not null, ref: > orders.order_id]
+
+menuItems_id  integer  [not null, ref: > menuItems.menu_item_id]
+
+quantity integer [not null]
+unit_price integer [not null]
+}
+
+
+
+
+
+
